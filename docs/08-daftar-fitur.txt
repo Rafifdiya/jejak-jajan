@@ -88,6 +88,10 @@ Lainnya
         (Pencicip, Penjelajah, Penjaga Resep, Penjaga Warisan) + kotak
         ringkasan (Kontribusi, Resep dicoba, Postingan forum, Bergabung
         sejak), tab Kontribusi / Tersimpan / Status kiriman
+[JALAN] Ganti akun (Profil saya): daftar maks. 5 akun di perangkat/browser
+        ini (1 aktif + 4 tersimpan), Tambah akun, hapus dari daftar; email
+        terisi otomatis, password TIDAK disimpan web (pakai simpan password
+        browser)
 [JALAN] Kustom lencana (Pengaturan profil): pasang/lepas lencana yang
         terbuka (Pencicip, Penjelajah, Penjaga Resep, Penjaga Warisan,
         Premium, Admin); tampil di profil & avatar navbar; Premium otomatis

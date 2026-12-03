@@ -7,12 +7,13 @@ import { usePathname } from "next/navigation";
 import { LogOut, Mail, Settings, UserRound } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { cariLencana } from "@/lib/lencana";
+import { catatAkun } from "@/lib/akun-tersimpan";
 import { EVENT_SESI_SIAP } from "./LoginDialog";
 import { LoginButton } from "./LoginButton";
 import { EVENT_PREMIUM } from "./TanpaIklanPremium";
 import { EVENT_PESAN, bacaDibaca, idPesan, keTanya } from "@/lib/pesan";
 
-type Profil = { role: string; avatar_url: string | null; premium_sampai: string | null; lencana?: string | null };
+type Profil = { role: string; username: string | null; avatar_url: string | null; premium_sampai: string | null; lencana?: string | null };
 type Status = { masuk: boolean; admin: boolean; avatar: string | null; premium: boolean; email?: string; lencana?: string | null } | null;
 
 /** Dipicu halaman Pengaturan profil setelah foto diganti */
@@ -30,12 +31,14 @@ export function AuthNav() {
     async function muat(userId: string | undefined, email?: string) {
       if (!userId) return setStatus({ masuk: false, admin: false, avatar: null, premium: false });
       // Kolom lencana dari migration 0024; bila belum ada, ulangi tanpa kolom itu
-      const res = await supabase.from("profiles").select("role, avatar_url, premium_sampai, lencana").eq("id", userId).single<Profil>();
-      const { data } = res.error?.code === "42703" ? await supabase.from("profiles").select("role, avatar_url, premium_sampai").eq("id", userId).single<Profil>() : res;
+      const res = await supabase.from("profiles").select("role, username, avatar_url, premium_sampai, lencana").eq("id", userId).single<Profil>();
+      const { data } = res.error?.code === "42703" ? await supabase.from("profiles").select("role, username, avatar_url, premium_sampai").eq("id", userId).single<Profil>() : res;
       const admin = data?.role === "admin";
       // Admin otomatis Premium (migration 0012)
       const premium = admin || (!!data?.premium_sampai && new Date(data.premium_sampai) > new Date());
       const avatar = data?.avatar_url ?? null;
+      // Catat di daftar "Ganti akun" perangkat ini (tanpa password)
+      if (email) catatAkun({ id: userId, email, username: data?.username ?? null, avatar });
       // Muat foto profil dulu (maks. 2 detik) agar foto & tombol muncul bersamaan
       if (avatar) {
         await new Promise<void>((r) => {
