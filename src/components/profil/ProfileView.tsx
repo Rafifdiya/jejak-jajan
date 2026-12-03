@@ -7,6 +7,7 @@ import { KepalaHalaman } from "@/components/KepalaHalaman";
 import { LevelKontributor } from "./LevelKontributor";
 import { formatTanggal } from "@/lib/format";
 import { ChipLencana } from "./ChipLencana";
+import { GantiAkun } from "./GantiAkun";
 import { Tabs } from "@/components/Tabs";
 import { getCards } from "@/lib/data";
 import type { ProfilUser } from "@/lib/komunitas";
@@ -55,6 +56,7 @@ export async function ProfileView({ user, diriSendiri, tab, basePath, tersimpan 
             <Link href="/pengaturan" className="flex h-fit items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm hover:border-brand">
               <Settings size={14} aria-hidden /> Pengaturan
             </Link>
+            <GantiAkun idAktif={user.id} />
             {user.role === "admin" && (
               <Link href="/admin" className="h-fit rounded-full bg-brand px-4 py-2 text-sm text-white">Dashboard Moderasi</Link>
             )}

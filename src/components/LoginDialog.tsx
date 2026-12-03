@@ -27,6 +27,11 @@ export function openLogin() {
   window.dispatchEvent(new Event(EVENT));
 }
 
+/** Ganti / tambah akun (Profil saya > Ganti akun): email terisi otomatis, setelah masuk halaman dimuat ulang penuh */
+export function bukaLoginAkun(email?: string) {
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: { email: email ?? "", ganti: true } }));
+}
+
 // Overlay login pakai <dialog> bawaan browser: tanpa library modal,
 // fokus & tombol Esc sudah ditangani browser.
 export function LoginDialog() {
@@ -38,6 +43,8 @@ export function LoginDialog() {
   const [proses, setProses] = useState(false);
   const [menyiapkan, setMenyiapkan] = useState(false);
   const [error, setError] = useState("");
+  // Dibuka dari "Ganti akun": setelah masuk, muat ulang penuh agar data akun lama hilang
+  const [ganti, setGanti] = useState(false);
 
   // Sementara: email + password tanpa verifikasi email ("Confirm email" dimatikan di Supabase).
   async function kirim(e: React.FormEvent<HTMLFormElement>) {
@@ -130,6 +137,12 @@ export function LoginDialog() {
       }
     }
 
+    if (ganti) {
+      setMenyiapkan(true);
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- sengaja muat ulang penuh
+      return window.location.assign("/profil/saya");
+    }
+
     // Loading sampai foto profil & tombol Keluar di navbar siap, lalu tutup bersamaan
     setMenyiapkan(true);
     await navbarSiap;
@@ -141,7 +154,19 @@ export function LoginDialog() {
   }
 
   useEffect(() => {
-    const open = () => ref.current?.showModal();
+    const open = (e: Event) => {
+      const opsi = (e as CustomEvent<{ email: string; ganti: boolean } | undefined>).detail;
+      setGanti(!!opsi?.ganti);
+      ref.current?.showModal();
+      if (opsi?.email) {
+        // Isi email akun yang dipilih; password diisi pengelola password browser bila tersimpan
+        const form = ref.current?.querySelector("form");
+        const email = form?.elements.namedItem("email");
+        if (email instanceof HTMLInputElement) email.value = opsi.email;
+        const pw = form?.elements.namedItem("password");
+        if (pw instanceof HTMLInputElement) pw.focus();
+      }
+    };
     window.addEventListener(EVENT, open);
     return () => window.removeEventListener(EVENT, open);
   }, []);
@@ -156,6 +181,7 @@ export function LoginDialog() {
         setError("");
         setInfo("");
         setSalah(0);
+        setGanti(false);
         ref.current?.querySelector("form")?.reset();
       }}
       className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl bg-surface p-0 text-ink backdrop:bg-ink/50"
@@ -172,7 +198,7 @@ export function LoginDialog() {
           <div>
             <h2 id="login-title" className="font-display text-2xl font-semibold">{mode === "masuk" ? "Masuk" : mode === "daftar" ? "Daftar" : "Lupa password"}</h2>
             <p className="text-sm text-ink-2">
-              {mode === "lupa" ? "Mode demo: isi email akunmu, lalu buat password baru." : "Untuk upload, vote, simpan, dan komentar."}
+              {mode === "lupa" ? "Mode demo: isi email akunmu, lalu buat password baru." : ganti ? "Masuk ke akun lain di perangkat ini." : "Untuk upload, vote, simpan, dan komentar."}
             </p>
           </div>
           <button

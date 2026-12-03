@@ -314,6 +314,8 @@ Catatan: jam untuk entri lama tidak tercatat, jadi hanya tanggal. Entri baru dit
 310. **2026-11-25 03:10** - Migration 0024-0027 sudah dijalankan di Supabase; alur Premium QRIS (kirim bukti, admin setujui, hapus riwayat) diuji di production dan aman. Siap pameran.
 311. **2026-11-25 03:14** - Dashboard moderasi: tab Akun menampilkan 10 akun terbaru (username + email + tanggal dibuat) dan total akun, plus link "Lihat semua akun di Supabase". Email dibaca lewat fungsi akun_terbaru khusus admin (migration 0028).
 312. **2026-11-25 03:17** - PR #20 (tab Akun) di-merge, deploy Vercel sukses. Repo GitHub di-rename dari la-peace-legit2 menjadi jejak-jajan (https://github.com/Rafifdiya/jejak-jajan); link lama dialihkan otomatis, koneksi Vercel tetap. Alamat remote di laptop diperbarui (git remote set-url). Anggota tim lain perlu menjalankan perintah yang sama.
+313. **2026-11-25 03:31** - docs/11-faq-juri.txt: 60 pertanyaan & jawaban untuk juri/pengunjung pameran (dasar, pembeda, fitur, moderasi, bisnis, validasi, teknis, roadmap, pertanyaan booth). Tidak di-commit (dokumen presentasi).
+314. **2026-12-03 11:38** - Fitur Ganti akun di Profil saya (branch feat/ganti-akun): daftar maks. 5 akun per perangkat/browser (1 aktif + 4 tersimpan, saling terhubung), tombol Masuk per akun (email terisi otomatis, password diisi pengelola password browser), Tambah akun, hapus dari daftar (x). Password tidak disimpan oleh web; yang disimpan hanya id, email, username, foto. Setelah ganti akun halaman dimuat ulang penuh.
 
 ## Berikutnya
 - Review docs/06 model bisnis bersama tim, lalu buat slide
